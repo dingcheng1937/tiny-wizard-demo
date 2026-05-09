@@ -85,8 +85,8 @@ func trigger_event(player: Node2D) -> void:
 
 	if player and player.has_signal("sanity_changed"):
 		# 通过信号或直接调用减少理智
-		if player.has_method("_modify_sanity"):
-			player._modify_sanity(-sanity_damage)
+		if player.has_method("modify_sanity"):
+			player.modify_sanity(-sanity_damage)
 
 	# 应用视觉/环境效果
 	_apply_effects()

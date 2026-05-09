@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://eerie_creature"]
+
+[ext_resource type="Script" path="res://eerie_revival/enemies/eerie_creature.gd" id="1_behavior"]
+[ext_resource type="Texture2D" path="res://tiny_wizard/assets/placeholder_art/fly.png" id="2_sprite"]
+[ext_resource type="Texture2D" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="3_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 24.0
+
+[node name="EerieCreature" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 97
+script = ExtResource("1_behavior")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Shadow" type="Sprite2D" parent="Visual"]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(0, 8)
+scale = Vector2(0.5, 0.25)
+z_index = -1
+texture = ExtResource("3_shadow")
+
+[node name="Sprite" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sprite")
+
+[node name="PlayerDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_attack")
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

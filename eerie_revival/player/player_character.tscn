@@ -1,0 +1,74 @@
+[gd_scene load_steps=13 format=3 uid="uid://eerie_player"]
+
+[ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_core"]
+[ext_resource type="Script" path="res://eerie_revival/player/player_character.gd" id="2_eerie"]
+[ext_resource type="Script" path="res://eerie_revival/player/player_input.gd" id="3_input"]
+[ext_resource type="Script" path="res://eerie_revival/player/eerie_character_visual.gd" id="4_visual"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="5_stats"]
+[ext_resource type="Script" path="res://top-down-shooter-core/inventory/inventory_.gd" id="6_inv"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="7_phys"]
+[ext_resource type="Texture2D" path="res://tiny_wizard/assets/art/playerbody.png" id="8_body"]
+[ext_resource type="Texture2D" path="res://tiny_wizard/assets/art/playerface.png" id="9_face"]
+[ext_resource type="Texture2D" path="res://tiny_wizard/assets/art/hat.png" id="10_hat"]
+[ext_resource type="Texture2D" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="11_shadow"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("5_stats")
+max_life = 6
+
+[sub_resource type="Resource" id="Resource_inv"]
+script = ExtResource("6_inv")
+
+[sub_resource type="Resource" id="Resource_phys"]
+script = ExtResource("7_phys")
+max_speed = 200.0
+acceleration = 0.4
+friction = 0.19
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
+radius = 16.0
+height = 32.0
+
+[node name="Character" instance=ExtResource("1_core")]
+collision_layer = 2
+collision_mask = 97
+script = ExtResource("2_eerie")
+character_stats = SubResource("Resource_stats")
+inventory = SubResource("Resource_inv")
+physics_stats = SubResource("Resource_phys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_1")
+
+[node name="Visual" parent="." index="1"]
+script = ExtResource("4_visual")
+
+[node name="Shadow" type="Sprite2D" parent="Visual" index="0"]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(0, 8)
+scale = Vector2(0.5, 0.25)
+z_index = -1
+texture = ExtResource("11_shadow")
+
+[node name="Body" type="Sprite2D" parent="Visual" index="1"]
+position = Vector2(0, -24)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_body")
+region_enabled = true
+region_rect = Rect2(0, 0, 115, 115)
+
+[node name="Face" type="Sprite2D" parent="Visual" index="2"]
+position = Vector2(0, -56)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_face")
+region_enabled = true
+region_rect = Rect2(0, 0, 115, 150)
+
+[node name="Hat" type="Sprite2D" parent="Visual" index="3"]
+position = Vector2(0, -72)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("10_hat")
+
+[node name="Behavior" parent="." index="2"]
+script = ExtResource("3_input")

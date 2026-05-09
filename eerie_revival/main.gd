@@ -1,6 +1,5 @@
 extends Node2D
 ## 诡异复苏 - 主场景控制器
-## 管理游戏流程、房间切换和诡异事件
 
 var _current_room: Node2D = null
 var rooms: Dictionary = {}
@@ -18,18 +17,16 @@ func _setup_rooms() -> void:
 	"""初始化所有房间"""
 	var rooms_node = $Rooms
 	if not rooms_node:
+		printerr("[EerieRevival] 没有找到 Rooms 节点")
 		return
 
 	for room in rooms_node.get_children():
-		# 连接房间信号
 		if room.has_signal("door_entered"):
 			room.door_entered.connect(_on_door_entered)
 
-		# 记录房间位置
 		var room_pos = Vector2i(room.global_position / Room.ROOM_SIZE)
 		rooms[room_pos] = room
 
-	# 设置当前房间为第一个房间
 	if rooms.size() > 0:
 		_current_room = rooms.values()[0]
 		_current_room.enter_room()
@@ -38,6 +35,9 @@ func _setup_rooms() -> void:
 
 func _on_door_entered(direction: Vector2) -> void:
 	"""处理进入门的逻辑"""
+	if _current_room == null:
+		return
+
 	var current_pos = Vector2i(_current_room.global_position / Room.ROOM_SIZE)
 	var next_pos = current_pos + Vector2i(direction)
 
@@ -50,9 +50,10 @@ func _enter_room(room: Node2D, direction: Vector2) -> void:
 	_current_room = room
 	_update_camera_to_room(room)
 
-	# 设置玩家位置到入口点
 	if room.has_method("get_spawning_point"):
-		player.global_position = room.get_spawning_point(direction).global_position
+		var spawn = room.get_spawning_point(direction)
+		if spawn:
+			player.global_position = spawn.global_position
 
 	room.enter_room()
 
