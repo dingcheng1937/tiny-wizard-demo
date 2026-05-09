@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://demo_main_scene"]
+
+[ext_resource type="Script" path="res://eerie_revival/main.gd" id="1_main"]
+
+[node name="EerieRevival" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_main")
+
+[node name="Player" type="Node2D" parent="."]
+# 注意：在Godot编辑器中，这个节点需要继承自QuiverCharacter
+# 请将此节点替换为实际的角色场景实例
+
+[node name="Rooms" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="TestRoom" type="Node2D" parent="Rooms"]
+# 注意：在Godot编辑器中，这个节点需要添加Room脚本
+# 并添加必要的子节点：Doors、Enemies、Events等
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
