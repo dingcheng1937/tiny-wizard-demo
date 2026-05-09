@@ -1,16 +1,16 @@
-[gd_scene load_steps=13 format=3 uid="uid://eerie_player"]
+[gd_scene format=3 uid="uid://cshcm104bq475"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_core"]
-[ext_resource type="Script" path="res://eerie_revival/player/player_character.gd" id="2_eerie"]
-[ext_resource type="Script" path="res://eerie_revival/player/player_input.gd" id="3_input"]
-[ext_resource type="Script" path="res://eerie_revival/player/eerie_character_visual.gd" id="4_visual"]
-[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="5_stats"]
-[ext_resource type="Script" path="res://top-down-shooter-core/inventory/inventory_.gd" id="6_inv"]
-[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="7_phys"]
-[ext_resource type="Texture2D" path="res://tiny_wizard/assets/art/playerbody.png" id="8_body"]
-[ext_resource type="Texture2D" path="res://tiny_wizard/assets/art/playerface.png" id="9_face"]
-[ext_resource type="Texture2D" path="res://tiny_wizard/assets/art/hat.png" id="10_hat"]
-[ext_resource type="Texture2D" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="11_shadow"]
+[ext_resource type="Script" uid="uid://qnv7l5iow13p" path="res://eerie_revival/player/player_character.gd" id="2_eerie"]
+[ext_resource type="Script" uid="uid://brgr0mnagk20h" path="res://eerie_revival/player/player_input.gd" id="3_input"]
+[ext_resource type="Script" uid="uid://dp7p0c5mj2vxn" path="res://eerie_revival/player/eerie_character_visual.gd" id="4_visual"]
+[ext_resource type="Script" uid="uid://bx1ttatb10m5v" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="5_stats"]
+[ext_resource type="Script" uid="uid://d3igkta1k81tx" path="res://top-down-shooter-core/inventory/inventory_.gd" id="6_inv"]
+[ext_resource type="Script" uid="uid://dodckkgk2e1p3" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="7_phys"]
+[ext_resource type="Texture2D" uid="uid://d2vj6awliuaoe" path="res://tiny_wizard/assets/art/playerbody.png" id="8_body"]
+[ext_resource type="Texture2D" uid="uid://bxp3r7s2vie1u" path="res://tiny_wizard/assets/art/playerface.png" id="9_face"]
+[ext_resource type="Texture2D" uid="uid://2cylu3h174w8" path="res://tiny_wizard/assets/art/hat.png" id="10_hat"]
+[ext_resource type="Texture2D" uid="uid://de536d750aw8" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="11_shadow"]
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("5_stats")
@@ -22,50 +22,51 @@ script = ExtResource("6_inv")
 [sub_resource type="Resource" id="Resource_phys"]
 script = ExtResource("7_phys")
 max_speed = 200.0
-acceleration = 0.4
 friction = 0.19
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
-radius = 16.0
-height = 32.0
+radius = 25.0
+height = 86.0
 
-[node name="Character" instance=ExtResource("1_core")]
+[node name="Character" unique_id=59999178 instance=ExtResource("1_core")]
 collision_layer = 2
 collision_mask = 97
 script = ExtResource("2_eerie")
+max_sanity = 100.0
+pollution_level = 0
 character_stats = SubResource("Resource_stats")
 inventory = SubResource("Resource_inv")
 physics_stats = SubResource("Resource_phys")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="0"]
-position = Vector2(0, -16)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="0" unique_id=1800292876]
+position = Vector2(0, -42)
 shape = SubResource("CapsuleShape2D_1")
 
 [node name="Visual" parent="." index="1"]
 script = ExtResource("4_visual")
 
-[node name="Shadow" type="Sprite2D" parent="Visual" index="0"]
+[node name="Shadow" type="Sprite2D" parent="Visual" index="0" unique_id=1829244868]
 modulate = Color(1, 1, 1, 0.5)
+z_index = -1
 position = Vector2(0, 8)
 scale = Vector2(0.5, 0.25)
-z_index = -1
 texture = ExtResource("11_shadow")
 
-[node name="Body" type="Sprite2D" parent="Visual" index="1"]
+[node name="Body" type="Sprite2D" parent="Visual" index="1" unique_id=768323747]
 position = Vector2(0, -24)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("8_body")
 region_enabled = true
 region_rect = Rect2(0, 0, 115, 115)
 
-[node name="Face" type="Sprite2D" parent="Visual" index="2"]
+[node name="Face" type="Sprite2D" parent="Visual" index="2" unique_id=829513143]
 position = Vector2(0, -56)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("9_face")
 region_enabled = true
 region_rect = Rect2(0, 0, 115, 150)
 
-[node name="Hat" type="Sprite2D" parent="Visual" index="3"]
+[node name="Hat" type="Sprite2D" parent="Visual" index="3" unique_id=607252067]
 position = Vector2(0, -72)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("10_hat")
