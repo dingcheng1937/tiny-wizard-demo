@@ -5,6 +5,7 @@
 export.cfg
 export_presets.cfg
 .godot/
+*.gd.uid
 
 # Mono-specific ignores
 .mono/
